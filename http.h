@@ -207,6 +207,10 @@ int http_get_file(const char *url, const char *filename,
  */
 int http_retry_wait(long http_code, long slot_retry_after, size_t attempt);
 
+int http_get_callback(const char *url, curl_write_callback cb,
+		      void *data, long offset,
+		      struct http_get_options *options);
+
 int http_fetch_ref(const char *base, struct ref *ref);
 
 struct curl_slist *http_append_auth_header(const struct credential *c,
