@@ -776,8 +776,6 @@ test_success=0
 
 test_missing_prereq=
 
-test_external_has_tap=0
-
 remove_expensive_lock_owned_by_ () {
 	test "$(cat "$expensive_lock_" 2>/dev/null)" = "$1" &&
 	rm -f "$expensive_lock_"
