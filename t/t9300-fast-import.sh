@@ -4087,4 +4087,10 @@ test_expect_success 'Y: rewrite submodules via stdin' '
 	)
 '
 
+test_expect_success 'forbid allow-unsafe-features from input stream' '
+	echo "option git allow-unsafe-features" >input &&
+	test_must_fail git fast-import <input 2>err &&
+	test_grep "forbidden in input" err
+'
+
 test_done
