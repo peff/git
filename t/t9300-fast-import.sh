@@ -4087,4 +4087,10 @@ test_expect_success 'Y: rewrite submodules via stdin' '
 	)
 '
 
+test_expect_success 'allow-unsafe-features not respected in input stream' '
+	echo "option git allow-unsafe-features" >input &&
+	test_must_fail git fast-import <input 2>err &&
+	test_grep "does not support option: allow-unsafe-features" err
+'
+
 test_done
