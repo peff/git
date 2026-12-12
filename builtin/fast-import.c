@@ -3888,6 +3888,7 @@ static int parse_one_option(struct fast_import_state *state, const char *option)
 	} else if (!strcmp(option, "stats")) {
 		show_stats = 1;
 	} else if (!strcmp(option, "allow-unsafe-features")) {
+		check_unsafe_option(state, "allow-unsafe-features");
 		; /* already handled during early option parsing */
 	} else {
 		return 0;
